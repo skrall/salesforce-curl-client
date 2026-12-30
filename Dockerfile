@@ -11,7 +11,7 @@
 # the supply chain to packages Alpine actually ships.
 
 # --- build ------------------------------------------------------------------
-FROM alpine:3.24 AS build
+FROM alpine:3.25 AS build
 
 # build-base gives gcc/musl-dev/make. cmake builds the project; pkgconfig lets
 # it find libcurl; curl-dev is the headers and the shared library to link.
@@ -39,7 +39,7 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSFCC_BUILD_TESTS=OFF \
  && build/bin/sfcc --version
 
 # --- runtime ----------------------------------------------------------------
-FROM alpine:3.24
+FROM alpine:3.25
 
 # libcurl and its TLS backend. ca-certificates is not optional: without a trust
 # store TLS verification fails, and the tempting "fix" is --insecure-skip-verify,
